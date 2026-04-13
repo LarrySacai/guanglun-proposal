@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光轮智能 Tech Transfer 机制建设方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        'gl-primary': '#0f172a',
+                        'gl-accent': '#3b82f6',
+                        'gl-cyan': '#06b6d4',
+                        'gl-surface': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #3b82f6, #06b6d4);
+        }
+        .tag-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 bg-opacity-90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 py-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            G
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold tracking-wide">PROPOSAL</span>
+                            <span class="text-slate-400 text-sm">v1.0</span>
+                        </div>
+                    </div>
+                    <h1 class="text-3xl font-bold text-slate-900 tracking-tight">光轮智能 Tech Transfer 机制</h1>
+                    <p class="text-slate-500 mt-1 text-lg">技术-市场双语者 · 内容架构师 · AI Native工作流</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        打印
+                    </button>
+                    <a href="#plan" class="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors text-sm font-medium">
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        90天计划
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Executive Summary -->
+        <section class="grid md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full filter blur-3xl opacity-20 -mr-32 -mt-32"></div>
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <i data-lucide="target" class="w-6 h-6 text-cyan-400"></i>
+                    核心痛点诊断
+                </h2>
+                <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                    光轮不需要另一个"写稿的"，需要一个<strong class="text-white">把技术资产（SimReady/数据飞轮）转译为商业资产的架构师</strong>，解决三个关键断层：
+                </p>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-4 border border-white border-opacity-20">
+                        <div class="text-cyan-400 font-semibold text-sm mb-1">断层 01</div>
+                        <div class="font-medium">技术-市场</div>
+                        <div class="text-xs text-slate-400 mt-1">仿真参数 → 价值叙事</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-4 border border-white border-opacity-20">
+                        <div class="text-cyan-400 font-semibold text-sm mb-1">断层 02</div>
+                        <div class="font-medium">海内外叙事</div>
+                        <div class="text-xs text-slate-400 mt-1">技术深度 ↔ 情绪价值</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-4 border border-white border-opacity-20">
+                        <div class="text-cyan-400 font-semibold text-sm mb-1">断层 03</div>
+                        <div class="font-medium">开发者-决策者</div>
+                        <div class="text-xs text-slate-400 mt-1">GitHub ↔ 采购ROI</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="user" class="w-5 h-5 text-blue-600"></i>
+                    角色定位
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 bg-blue-600 rounded-full mt-2"></div>
+                        <div>
+                            <div class="font-semibold text-slate-900">Technical Evangelist</div>
+                            <div class="text-sm text-slate-600">技术布道者</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 bg-cyan-500 rounded-full mt-2"></div>
+                        <div>
+                            <div class="font-semibold text-slate-900">Tech Transfer Layer</div>
+                            <div class="text-sm text-slate-600">技术-市场转译层</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-2 h-2 bg-indigo-500 rounded-full mt-2"></div>
+                        <div>
+                            <div class="font-semibold text-slate-900">AI Native Architect</div>
+                            <div class="text-sm text-slate-600">AI原生工作流搭建</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Role Definition -->
+        <section>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <i data-lucide="layers" class="w-5 h-5 text-blue-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">核心职能矩阵</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm card-hover relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-blue-600"></div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <i data-lucide="repeat" class="w-6 h-6 text-blue-600"></i>
+                        <h3 class="font-bold text-lg">内部 Tech Transfer</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        将 Solution 团队的技术方案转化为销售工具包（Sales Kit），建立技术-商业术语库。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs">Sales Kit</span>
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs">术语库</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm card-hover relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-cyan-500"></div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <i data-lucide="globe" class="w-6 h-6 text-cyan-600"></i>
+                        <h3 class="font-bold text-lg">外部开发者生态</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        在 GitHub/Hugging Face 建立技术影响力，撰写 Tutorial 式文档，降低试用门槛。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-cyan-50 text-cyan-700 rounded text-xs">GitHub</span>
+                        <span class="px-2 py-1 bg-cyan-50 text-cyan-700 rounded text-xs">Isaac Lab</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm card-hover relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <i data-lucide="languages" class="w-6 h-6 text-indigo-600"></i>
+                        <h3 class="font-bold text-lg">双语叙事架构</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        同一技术资产产出"海外技术深度版"与"国内场景故事版"，解决海内外叙事断层。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-indigo-50 text-indigo-700 rounded text-xs">L1 技术深度</span>
+                        <span class="px-2 py-1 bg-indigo-50 text-indigo-700 rounded text-xs">L2 商业叙事</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Visualization -->
+        <section class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="workflow" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">内容飞轮工作流</h2>
+                </div>
+                <span class="text-sm text-slate-500">借鉴光轮"数据飞轮"理念</span>
+            </div>
+
+            <div class="relative">
+                <!-- Connection Line -->
+                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 -translate-y-1/2 z-0"></div>
+
+                <div class="grid md:grid-cols-4 gap-6 relative z-10">
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold shadow-lg">1</div>
+                        <h4 class="font-bold text-slate-900 mb-2">技术资产入库</h4>
+                        <p class="text-xs text-slate-600">SimReady发布 / Realism Validation升级 / 客户交付Milestone</p>
+                        <div class="mt-3 text-xs text-blue-600 font-medium">输入层</div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-cyan-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold shadow-lg">2</div>
+                        <h4 class="font-bold text-slate-900 mb-2">多形态转译</h4>
+                        <p class="text-xs text-slate-600">L1技术博客 + L2商业故事 + L3传播素材三层产出</p>
+                        <div class="mt-3 text-xs text-cyan-600 font-medium">处理层</div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold shadow-lg">3</div>
+                        <h4 class="font-bold text-slate-900 mb-2">多平台分发</h4>
+                        <p class="text-xs text-slate-600">GitHub/公众号/小红书/白皮书差异化分发</p>
+                        <div class="mt-3 text-xs text-indigo-600 font-medium">输出层</div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-center">
+                        <div class="w-12 h-12 bg-slate-700 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold shadow-lg">4</div>
+                        <h4 class="font-bold text-slate-900 mb-2">反馈优化</h4>
+                        <p class="text-xs text-slate-600">客户反馈 → 优化技术叙事 → 反哺技术资产</p>
+                        <div class="mt-3 text-xs text-slate-600 font-medium">闭环层</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-blue-50 rounded-lg p-4 border border-blue-100 flex items-start gap-3">
+                <i data-lucide="sparkles" class="w-5 h-5 text-blue-600 mt-0.5"></i>
+                <div class="text-sm text-blue-900">
+                    <strong>AI Native 关键创新：</strong>建立"光轮技术叙事知识库"，所有技术概念建立标准解释库（中英双版），AI基于知识库自动生成初稿，人工负责审美把关与策略调整。
+                </div>
+            </div>
+        </section>
+
+        <!-- 90-Day Plan -->
+        <section id="plan" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <i data-lucide="calendar" class="w-5 h-5 text-blue-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">90天启动计划</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Month 1 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-24 pt-1">
+                        <div class="text-sm font-bold text-slate-400 uppercase tracking-wider">Month 1</div>
+                        <div class="text-xs text-slate-500">诊断与基建</div>
+                    </div>
+                    <div class="flex-grow bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg text-slate-900">融入期：建立Tech Transfer基础</h3>
+                            <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">Week 1-4</span>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>跟随Solution团队参与<strong>2-3个客户交付项目</strong>，记录"客户最困惑的技术概念"</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>建立<strong>"光轮技术-商业术语库"</strong>（中英双语），解决基础转译问题</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>产出首份Tech Transfer文档：《如何向非技术客户解释Realism Validation》</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Month 2 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-24 pt-1">
+                        <div class="text-sm font-bold text-blue-600 uppercase tracking-wider">Month 2</div>
+                        <div class="text-xs text-slate-500">内容矩阵跑通</div>
+                    </div>
+                    <div class="flex-grow bg-white rounded-xl p-6 border border-slate-200 shadow-sm border-l-4 border-l-cyan-500">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg text-slate-900">验证期：三层转译实践</h3>
+                            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 rounded-full text-xs font-medium">Week 5-8</span>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mt-0.5 flex-shrink-0"></i>
+                                <span>完成<strong>1个真实客户案例的三层转译</strong>（L1技术博客+L2商业故事+L3传播素材）</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mt-0.5 flex-shrink-0"></i>
+                                <span><strong>里程碑：</strong>GitHub发布首篇技术博客，验证Developer Community运营能力</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 mt-0.5 flex-shrink-0"></i>
+                                <span>与Marketing建立<strong>双周Tech Transfer会议机制</strong>（固定节奏）</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Month 3 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-24 pt-1">
+                        <div class="text-sm font-bold text-indigo-600 uppercase tracking-wider">Month 3</div>
+                        <div class="text-xs text-slate-500">规模化与AI化</div>
+                    </div>
+                    <div class="flex-grow bg-white rounded-xl p-6 border border-slate-200 shadow-sm border-l-4 border-l-indigo-500">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg text-slate-900">优化期：AI Native工作流</h3>
+                            <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-medium">Week 9-12</span>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 mt-0.5 flex-shrink-0"></i>
+                                <span>建立<strong>AI自动化工作流</strong>，实现"1个技术点→3种内容形态"半自动化生产</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 mt-0.5 flex-shrink-0"></i>
+                                <span><strong>里程碑：</strong>举办首场"光轮技术开放日"（线上或ICRA/CVPR期间线下）</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 mt-0.5 flex-shrink-0"></i>
+                                <span>收集Sales团队反馈，优化转译内容实用性，<strong>Solution满意度&gt;8/10</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Dashboard -->
+        <section>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-blue-600"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">成功指标看板</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-slate-600">内部赋能</span>
+                        <i data-lucide="briefcase" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-900 mb-1">5个</div>
+                    <div class="text-xs text-slate-500">核心产品"一页纸技术说明"完成</div>
+                    <div class="mt-3 w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-blue-600 h-1.5 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-slate-600">开发者生态</span>
+                        <i data-lucide="github" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-900 mb-1">500+</div>
+                    <div class="text-xs text-slate-500">GitHub Star/Fork 累计</div>
+                    <div class="mt-3 w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-cyan-500 h-1.5 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-slate-600">内容产能</span>
+                        <i data-lucide="zap" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-900 mb-1">-50%</div>
+                    <div class="text-xs text-slate-500">内容生产周期缩短（7天→3天）</div>
+                    <div class="mt-3 w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-indigo-500 h-1.5 rounded-full" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-slate-600">跨团队协作</span>
+                        <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-slate-900 mb-1">&gt;8/10</div>
+                    <div class="text-xs text-slate-500">Solution团队满意度评分</div>
+                    <div class="mt-3 w-full bg-slate-100 rounded-full h-1.5">
+                        <div class="bg-green-500 h-1.5 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resource & Boundary -->
+        <section class="grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-900 rounded-xl p-6 text-white">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                    <i data-lucide="hand" class="w-5 h-5 text-cyan-400"></i>
+                    需要公司提供的资源
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex items-start gap-2">
+                        <span class="text-cyan-400 mt-1">•</span>
+                        <span><strong>Solution团队时间：</strong>每周1-2小时技术同步（参与技术周会）</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-cyan-400 mt-1">•</span>
+                        <span><strong>内容审核权：</strong>对技术内容的最终审美把关权（确保"光轮风格"）</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-cyan-400 mt-1">•</span>
+                        <span><strong>AI工具预算：</strong>API调用费用（预计每月&lt;2000元）</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2 text-slate-900">
+                    <i data-lucide="shield" class="w-5 h-5 text-blue-600"></i>
+                    角色边界（明确不做的）
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="x-circle" class="w-4 h-4 text-slate-400 mt-0.5"></i>
+                        <span><strong>不直接背Sales KPI</strong>（避免与Sales团队冲突）</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="x-circle" class="w-4 h-4 text-slate-400 mt-0.5"></i>
+                        <span><strong>不独立负责海外客户商务沟通</strong>（承认英语短板，专注中文语境转译）</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="x-circle" class="w-4 h-4 text-slate-400 mt-0.5"></i>
+                        <span><strong>不替代现有Marketing执行</strong>（而是提供"弹药"，而非"开枪"）</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-8 text-white text-center">
+            <h2 class="text-2xl font-bold mb-4">为什么是"Tech Transfer"？</h2>
+            <div class="max-w-3xl mx-auto space-y-4 text-blue-100">
+                <p class="text-lg leading-relaxed">
+                    这不是退一步的妥协，而是基于光轮阶段特性的战略选择：
+                    <strong class="text-white">当前阶段（独角兽→上市）需要从"项目制交付"转向"产品化标准"，这需要可复用的叙事资产。</strong>
+                </p>
+                <div class="grid md:grid-cols-3 gap-4 mt-6 text-left">
+                    <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-4">
+                        <div class="font-bold text-white mb-1">填补断层</div>
+                        <div class="text-sm text-blue-100">技术-市场双语者，降低技术-市场摩擦</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-4">
+                        <div class="font-bold text-white mb-1">建立标准</div>
+                        <div class="text-sm text-blue-100">让SimReady资产和数据飞轮能力变成销售弹药</div>
+                    </div>
+                    <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-4">
+                        <div class="font-bold text-white mb-1">AI Native</div>
+                        <div class="text-sm text-blue-100">用AI解决内容产能，符合全员Web Coding愿景</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-500 text-sm pt-8 border-t border-slate-200">
+            <p>Tech Transfer Proposal for 光轮智能 | 陈泓沅（Larry）</p>
+            <p class="mt-1 text-xs">基于与Chris的深度沟通及光轮商业模式分析</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
